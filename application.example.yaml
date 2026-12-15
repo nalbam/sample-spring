@@ -1,9 +1,9 @@
-apiVersion: agent.opspresso.com/v4
+apiVersion: agentops.clush.net/v4
 kind: Application
 spec:
-  name: sample-spring-4
+  name: sample-spring
   repository: github.com/nalbam/sample-spring
-  owner: dBT43yQ7DQIIIMlYbjiXsIr8tbuIgVJA
+  owner: PROJECT_OWNER_SUBJECT
   description: Spring Boot sample app
 runtime:
   port: 8080

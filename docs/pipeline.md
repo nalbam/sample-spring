@@ -95,7 +95,7 @@ Repository settings:
 
 | Setting | Value |
 | --- | --- |
-| Variable `GITOPS_REPO` | `owner/repo` of the GitOps repository, for example `opspresso/argocd-env-apps`. Empty: no deploy. |
+| Variable `GITOPS_REPO` | `owner/repo` of the GitOps repository, for example `example-org/gitops`. Empty: no deploy. |
 | Secret `GITOPS_TOKEN` | Token that can send `repository_dispatch` to `GITOPS_REPO` (fine-grained: Contents read and write). Needed only with `GITOPS_REPO`. |
 | Environment `prod` | Optional required reviewers for the `prod` job. |
 | GHCR package | When the package exists, **Manage Actions access** must give this repository write access. |
@@ -137,8 +137,8 @@ An address that is not set skips its stage, and the build still succeeds.
 ## Deploy
 
 Both paths send the same `repository_dispatch` event to `GITOPS_REPO`
-(`scripts/release.sh deploy`). The payload follows the `gitops` contract of
-`opspresso/argocd-env-apps`:
+(`scripts/release.sh deploy`). The receiving repository must handle the
+`gitops` event with this payload:
 
 ```json
 {
